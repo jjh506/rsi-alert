@@ -1,0 +1,50 @@
+name: RSI 매수 구간 알림
+
+on:
+  schedule:
+    # 미국장 (TQQQ, SOXL): 장중 15분마다 — UTC 기준, 서머타임/표준시 모두 포함
+    - cron: "*/15 13-20 * * 1-5"
+    - cron: "20,35 21 * * 1-5"      # 미국장 마감 후 종가 확정
+    # 한국장 (KODEX 코스닥150레버리지): 09:00~15:45 KST 15분마다
+    - cron: "*/15 0-6 * * 1-5"
+    - cron: "5,35 7 * * 1-5"        # 한국장 마감 후 종가 확정 (16:05, 16:35 KST)
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "텔레그램 테스트 메시지 보내기"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rsi-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: RSI 확인
+        run: python rsi_alert.py
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SEND_TEST: ${{ inputs.test }}
+
+      - name: 데이터 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data.json state.json
+          git diff --cached --quiet || (git commit -m "RSI 데이터 업데이트" && git push)
