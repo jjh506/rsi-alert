@@ -1,0 +1,11 @@
+{
+  "name": "RSI 매수 구간 알림",
+  "short_name": "RSI 알림",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0f1115",
+  "theme_color": "#0f1115",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

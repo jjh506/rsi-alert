@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RSI 매수 구간</title>
+<meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RSI 알림">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --text: #14171c; --muted: #6b7280; --line: #e5e7eb;
+    --accent: #2563eb; --signal: #f59e0b; --ok: #16a34a;
+    --l1: #f97316; --l2: #dc2626; --l3: #991b1b; --hit-bg: #fff1f0; --zone: rgba(220,38,38,.07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --card: #181b21; --text: #e8eaed; --muted: #9aa0a6; --line: #2a2e36;
+      --accent: #60a5fa; --signal: #fbbf24; --ok: #4ade80;
+      --l1: #fb923c; --l2: #f87171; --l3: #fca5a5; --hit-bg: #2a1515; --zone: rgba(248,113,113,.09);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
+    padding: max(16px, env(safe-area-inset-top)) 16px 32px;
+  }
+  main { max-width: 720px; margin: 0 auto; display: grid; gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  h1 { font-size: 20px; margin: 0; letter-spacing: -.01em; }
+  h2 { font-size: 15px; margin: 0 0 8px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .num { font-variant-numeric: tabular-nums; }
+  .up { color: var(--ok); } .down { color: var(--l2); }
+
+  .tk { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; cursor: pointer; text-align: left;
+        font: inherit; color: inherit; width: 100%; }
+  .tk.sel { outline: 2px solid var(--text); outline-offset: -1px; }
+  .tk.hit { background: var(--hit-bg); border-color: var(--l2); }
+  .tk-name { font-weight: 600; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .tk-rsi { font-size: 34px; font-weight: 700; line-height: 1.05; letter-spacing: -.02em; }
+  .tk.hit .tk-rsi { color: var(--l2); }
+  .tk-right { text-align: right; align-self: end; }
+  .tk-foot { grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .chip.on { color: #fff; border-color: transparent; font-weight: 600; }
+  .chip.on.l0 { background: var(--l1); } .chip.on.l1 { background: var(--l2); } .chip.on.l2 { background: var(--l3); }
+  @media (prefers-color-scheme: dark) { .chip.on { color: #111; } }
+  .badge { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .badge.open { color: var(--ok); border-color: currentColor; }
+
+  .tabs { display: flex; gap: 6px; margin: 8px 0; }
+  .tabs button {
+    font: inherit; font-size: 13px; padding: 4px 12px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line); background: transparent; color: var(--muted);
+  }
+  .tabs button.on { background: var(--text); color: var(--card); border-color: var(--text); }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .legend i { display: inline-block; width: 14px; height: 0; border-top: 2px solid; vertical-align: middle; margin-right: 4px; }
+  .readout { font-size: 13px; color: var(--muted); min-height: 20px; }
+  svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+  svg text { fill: var(--muted); font-size: 11px; }
+  .grid { stroke: var(--line); stroke-width: 1; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; justify-content: space-between; gap: 8px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; }
+  li:first-child { border-top: 0; }
+  .kind { font-weight: 600; }
+  .kind.confirmed { color: var(--l2); }
+</style>
+</head>
+<body>
+<main>
+  <header style="display:flex;justify-content:space-between;align-items:baseline">
+    <h1>RSI 매수 구간</h1>
+    <span class="muted" id="spec">일봉</span>
+  </header>
+
+  <div id="list" style="display:grid;gap:10px"><div class="card muted">불러오는 중…</div></div>
+
+  <section class="card">
+    <h2 id="chartTitle">차트</h2>
+    <div class="legend" id="legend"></div>
+    <div class="tabs" id="tabs">
+      <button data-n="22">1개월</button>
+      <button data-n="66" class="on">3개월</button>
+      <button data-n="130">6개월</button>
+    </div>
+    <div class="readout num" id="readout">차트를 누르면 날짜별 값이 보여요</div>
+    <svg id="chart" viewBox="0 0 680 330" role="img" aria-label="가격과 RSI 차트"></svg>
+  </section>
+
+  <section class="card">
+    <h2>알림 기록</h2>
+    <ul id="alerts"><li class="muted">아직 알림이 없어요</li></ul>
+  </section>
+
+  <p class="muted" id="updated" style="text-align:center;margin:0"></p>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const LV = ['1차', '2차', '3차'];
+const LV_COLOR = ['var(--l1)', 'var(--l2)', 'var(--l3)'];
+let DATA = null, SEL = 0, RANGE = 66;
+
+const money = (v, cur) => cur === 'KRW' ? Math.round(v).toLocaleString('ko-KR') + '원' : '$' + v.toFixed(2);
+const pct = v => (v >= 0 ? '+' : '') + v.toFixed(2) + '%';
+
+async function load() {
+  try {
+    const res = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
+    DATA = await res.json();
+    render();
+  } catch (e) {
+    $('list').innerHTML = '<div class="card muted">데이터를 불러오지 못했어요. 첫 실행 전이면 GitHub Actions를 한 번 실행해 주세요.</div>';
+  }
+}
+
+function render() {
+  const d = DATA;
+  $('spec').textContent = `일봉 RSI(${d.period}) · 시그널 ${d.signal}`;
+  $('list').innerHTML = d.tickers.map((t, i) => {
+    const hit = t.level_hit ?? -1, open = t.status === 'open';
+    const next = t.levels.find(lv => t.rsi > lv);
+    const chips = t.levels.map((lv, k) =>
+      `<span class="chip num ${k <= hit ? 'on l' + k : ''}">${LV[k]} ${lv}</span>`).join('');
+    const note = hit >= 0 ? `<b style="color:${LV_COLOR[hit]}">${LV[hit]} 매수 구간</b>`
+      : next !== undefined ? `1차까지 ${(t.rsi - t.levels[0]).toFixed(2)}` : '';
+    return `<button class="card tk ${hit >= 0 ? 'hit' : ''} ${i === SEL ? 'sel' : ''}" data-i="${i}">
+      <div>
+        <div class="tk-name">${t.name}<span class="badge ${open ? 'open' : ''}">${open ? '장중' : '마감'}</span></div>
+        <div class="tk-rsi num">${t.rsi.toFixed(2)}</div>
+        <div class="muted num">시그널 ${t.signal == null ? '-' : t.signal.toFixed(2)} · ${note}</div>
+      </div>
+      <div class="tk-right num">
+        <div style="font-weight:600">${money(t.price, t.currency)}</div>
+        <div class="${t.change_pct >= 0 ? 'up' : 'down'}">${pct(t.change_pct)}</div>
+      </div>
+      <div class="tk-foot">${chips}</div>
+    </button>`;
+  }).join('');
+  [...$('list').children].forEach(el => el.onclick = () => { SEL = +el.dataset.i; render(); });
+
+  const al = d.alerts || [];
+  $('alerts').innerHTML = al.length ? al.map(a => `
+    <li><span><span class="kind ${a.kind}">${a.kind === 'confirmed' ? '마감 확정' : '장중'}</span>
+      · ${a.name} <b style="color:${LV_COLOR[a.level] || 'inherit'}">${LV[a.level] || ''}</b>
+      <span class="muted num">RSI ${a.rsi.toFixed(2)}</span></span>
+      <span class="muted num">${a.time_kst.slice(5)}</span></li>`).join('')
+    : '<li class="muted">아직 알림이 없어요</li>';
+  $('updated').textContent = `마지막 업데이트 ${d.updated_kst} (한국시간)`;
+  drawChart();
+}
+
+function drawChart() {
+  const t = DATA.tickers[SEL]; if (!t) return;
+  $('chartTitle').textContent = `${t.name} 차트`;
+  $('legend').innerHTML =
+    `<span><i style="border-color:var(--accent)"></i>RSI(${DATA.period})</span>` +
+    `<span><i style="border-color:var(--signal)"></i>시그널(${DATA.signal})</span>` +
+    t.levels.map((lv, k) => `<span><i style="border-color:${LV_COLOR[k]};border-top-style:dashed"></i>${LV[k]} ${lv}</span>`).join('');
+
+  const svg = $('chart'), pts = t.history.slice(-RANGE), n = pts.length;
+  const W = Math.max(280, Math.round(svg.clientWidth || 680)), L = 4, R = 44, P1 = [10, 150], P2 = [180, 320];
+  svg.setAttribute('viewBox', `0 0 ${W} 330`);
+  const x = i => L + (W - L - R) * (n === 1 ? .5 : i / (n - 1));
+  const cl = pts.map(p => p.close), lo = Math.min(...cl), hi = Math.max(...cl), pad = (hi - lo) * .08 || 1;
+  const yP = v => P1[1] - (v - (lo - pad)) / (hi - lo + 2 * pad) * (P1[1] - P1[0]);
+  const rv = pts.flatMap(p => [p.rsi, p.signal]).filter(v => v != null);
+  const rMin = Math.max(0, Math.min(15, ...rv) - 3), rMax = Math.min(100, Math.max(75, ...rv) + 3);
+  const yR = v => P2[1] - (v - rMin) / (rMax - rMin) * (P2[1] - P2[0]);
+  const path = (f, key) => {
+    let s = '', pen = false;
+    pts.forEach((p, i) => { if (p[key] == null) { pen = false; return; }
+      s += `${pen ? 'L' : 'M'}${x(i).toFixed(1)},${f(p[key]).toFixed(1)}`; pen = true; });
+    return s;
+  };
+  const lab = v => t.currency === 'KRW' ? Math.round(v).toLocaleString('ko-KR') : v.toFixed(0);
+
+  let s = '';
+  [lo, (lo + hi) / 2, hi].forEach(v => {
+    s += `<line class="grid" x1="${L}" x2="${W - R}" y1="${yP(v)}" y2="${yP(v)}"/>`;
+    s += `<text x="${W - R + 5}" y="${yP(v) + 4}">${lab(v)}</text>`;
+  });
+  s += `<path d="${path(yP, 'close')}" fill="none" stroke="var(--text)" stroke-width="1.6"/>`;
+
+  s += `<rect x="${L}" y="${yR(t.levels[0])}" width="${W - L - R}" height="${P2[1] - yR(t.levels[0])}" fill="var(--zone)"/>`;
+  [50, 70].forEach(v => {
+    s += `<line class="grid" x1="${L}" x2="${W - R}" y1="${yR(v)}" y2="${yR(v)}"/>`;
+    s += `<text x="${W - R + 5}" y="${yR(v) + 4}">${v}</text>`;
+  });
+  t.levels.forEach((lv, k) => {
+    s += `<line x1="${L}" x2="${W - R}" y1="${yR(lv)}" y2="${yR(lv)}" stroke="${LV_COLOR[k]}" stroke-width="1" stroke-dasharray="4 3"/>`;
+  });
+  s += `<text x="${W - R + 5}" y="${yR(t.levels[0]) + 4}" style="fill:${LV_COLOR[0]}">${t.levels[0]}</text>`;
+  s += `<path d="${path(yR, 'signal')}" fill="none" stroke="var(--signal)" stroke-width="1.4"/>`;
+  s += `<path d="${path(yR, 'rsi')}" fill="none" stroke="var(--accent)" stroke-width="1.8"/>`;
+  pts.forEach((p, i) => {
+    const k = t.levels.reduce((h, lv, j) => p.rsi <= lv ? j : h, -1);
+    if (k >= 0) s += `<circle cx="${x(i)}" cy="${yR(p.rsi)}" r="2.8" fill="${LV_COLOR[k]}"/>`;
+  });
+  s += `<line id="cross" y1="${P1[0]}" y2="${P2[1]}" stroke="var(--muted)" stroke-width="1" visibility="hidden"/>`;
+  svg.innerHTML = s;
+
+  const show = ev => {
+    const r = svg.getBoundingClientRect(), cx = (ev.clientX - r.left) / r.width * W;
+    const i = Math.max(0, Math.min(n - 1, Math.round((cx - L) / (W - L - R) * (n - 1))));
+    const p = pts[i], c = $('cross');
+    c.setAttribute('x1', x(i)); c.setAttribute('x2', x(i)); c.setAttribute('visibility', 'visible');
+    $('readout').textContent = `${p.date} · 종가 ${money(p.close, t.currency)} · RSI ${p.rsi.toFixed(2)} · 시그널 ${p.signal == null ? '-' : p.signal.toFixed(2)}`;
+  };
+  svg.onpointermove = show; svg.onpointerdown = show;
+}
+
+$('tabs').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  RANGE = +b.dataset.n;
+  [...$('tabs').children].forEach(x => x.classList.toggle('on', x === b));
+  if (DATA) drawChart();
+};
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => DATA && drawChart(), 150); });
+load();
+setInterval(load, 5 * 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+</script>
+</body>
+</html>

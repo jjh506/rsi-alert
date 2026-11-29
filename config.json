@@ -1,0 +1,24 @@
+{
+ "period": 14,
+ "signal": 9,
+ "tickers": [
+  {
+   "symbol": "TQQQ",
+   "name": "TQQQ",
+   "market": "US",
+   "levels": [33.5, 29.5, 25.5]
+  },
+  {
+   "symbol": "SOXL",
+   "name": "SOXL",
+   "market": "US",
+   "levels": [31.5, 27.5, 23.5]
+  },
+  {
+   "symbol": "233740.KS",
+   "name": "KODEX 코스닥150레버리지",
+   "market": "KR",
+   "levels": [30.99, 27, 23]
+  }
+ ]
+}
