@@ -2,14 +2,14 @@
  "alerts": [],
  "tickers": {
   "TQQQ": {
-   "intraday_date": "2026-12-21",
+   "intraday_date": "2026-12-18",
    "intraday_level": -1,
-   "confirmed_date": "2026-12-21"
+   "confirmed_date": "2026-12-18"
   },
   "SOXL": {
-   "intraday_date": "2026-12-21",
+   "intraday_date": "2026-12-18",
    "intraday_level": -1,
-   "confirmed_date": "2026-12-21"
+   "confirmed_date": "2026-12-18"
   },
   "233740.KS": {
    "intraday_date": "2026-12-22",
