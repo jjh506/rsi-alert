@@ -1,7 +1,7 @@
 {
  "period": 14,
  "signal": 9,
- "updated_kst": "2026-12-24 22:56",
+ "updated_kst": "2026-12-24 23:46",
  "tickers": [
   {
    "symbol": "TQQQ",
@@ -13,20 +13,14 @@
     29.5,
     25.5
    ],
-   "status": "closed",
-   "last_date": "2026-12-23",
-   "price": 53.72,
-   "change_pct": 3.15,
-   "rsi": 53.32,
-   "rsi_prev": 51.0,
-   "signal": 46.78,
+   "status": "open",
+   "last_date": "2026-12-24",
+   "price": 54.64,
+   "change_pct": 1.71,
+   "rsi": 54.62,
+   "rsi_prev": 53.32,
+   "signal": 48.35,
    "history": [
-    {
-     "date": "2026-04-09",
-     "close": 48.96,
-     "rsi": 58.63,
-     "signal": 44.14
-    },
     {
      "date": "2026-04-10",
      "close": 49.17,
@@ -1100,6 +1094,12 @@
      "close": 53.72,
      "rsi": 53.32,
      "signal": 46.78
+    },
+    {
+     "date": "2026-12-24",
+     "close": 54.64,
+     "rsi": 54.62,
+     "signal": 48.35
     }
    ],
    "level_hit": -1
@@ -1114,20 +1114,14 @@
     27.5,
     23.5
    ],
-   "status": "closed",
-   "last_date": "2026-12-23",
-   "price": 40.05,
-   "change_pct": 4.98,
-   "rsi": 46.11,
-   "rsi_prev": 44.51,
-   "signal": 44.04,
+   "status": "open",
+   "last_date": "2026-12-24",
+   "price": 40.15,
+   "change_pct": 0.25,
+   "rsi": 46.19,
+   "rsi_prev": 46.11,
+   "signal": 44.78,
    "history": [
-    {
-     "date": "2026-04-09",
-     "close": 71.98,
-     "rsi": 66.35,
-     "signal": 49.82
-    },
     {
      "date": "2026-04-10",
      "close": 76.39,
@@ -2201,6 +2195,12 @@
      "close": 40.05,
      "rsi": 46.11,
      "signal": 44.04
+    },
+    {
+     "date": "2026-12-24",
+     "close": 40.15,
+     "rsi": 46.19,
+     "signal": 44.78
     }
    ],
    "level_hit": -1
