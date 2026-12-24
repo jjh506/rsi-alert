@@ -1,7 +1,7 @@
 {
  "period": 14,
  "signal": 9,
- "updated_kst": "2026-12-24 09:37",
+ "updated_kst": "2026-12-24 10:46",
  "tickers": [
   {
    "symbol": "TQQQ",
@@ -14,13 +14,19 @@
     25.5
    ],
    "status": "closed",
-   "last_date": "2026-12-23",
-   "price": 53.72,
-   "change_pct": 3.15,
-   "rsi": 53.32,
-   "rsi_prev": 51.0,
-   "signal": 46.78,
+   "last_date": "2026-12-22",
+   "price": 52.08,
+   "change_pct": -3.89,
+   "rsi": 51.0,
+   "rsi_prev": 54.22,
+   "signal": 45.07,
    "history": [
+    {
+     "date": "2026-04-08",
+     "close": 48.0,
+     "rsi": 56.63,
+     "signal": 41.38
+    },
     {
      "date": "2026-04-09",
      "close": 48.96,
@@ -1094,12 +1100,6 @@
      "close": 52.08,
      "rsi": 51.0,
      "signal": 45.07
-    },
-    {
-     "date": "2026-12-23",
-     "close": 53.72,
-     "rsi": 53.32,
-     "signal": 46.78
     }
    ],
    "level_hit": -1
@@ -1115,13 +1115,19 @@
     23.5
    ],
    "status": "closed",
-   "last_date": "2026-12-23",
-   "price": 40.05,
-   "change_pct": 4.98,
-   "rsi": 46.11,
-   "rsi_prev": 44.51,
-   "signal": 44.04,
+   "last_date": "2026-12-22",
+   "price": 38.15,
+   "change_pct": -13.77,
+   "rsi": 44.51,
+   "rsi_prev": 48.81,
+   "signal": 43.04,
    "history": [
+    {
+     "date": "2026-04-08",
+     "close": 67.5,
+     "rsi": 63.21,
+     "signal": 47.04
+    },
     {
      "date": "2026-04-09",
      "close": 71.98,
@@ -2195,12 +2201,6 @@
      "close": 38.15,
      "rsi": 44.51,
      "signal": 43.04
-    },
-    {
-     "date": "2026-12-23",
-     "close": 40.05,
-     "rsi": 46.11,
-     "signal": 44.04
     }
    ],
    "level_hit": -1
@@ -2217,11 +2217,11 @@
    ],
    "status": "open",
    "last_date": "2026-12-24",
-   "price": 4415.0,
-   "change_pct": 0.57,
-   "rsi": 48.81,
+   "price": 4380.0,
+   "change_pct": -0.23,
+   "rsi": 48.24,
    "rsi_prev": 48.39,
-   "signal": 49.98,
+   "signal": 49.91,
    "history": [
     {
      "date": "2026-04-03",
@@ -3299,9 +3299,9 @@
     },
     {
      "date": "2026-12-24",
-     "close": 4415.0,
-     "rsi": 48.81,
-     "signal": 49.98
+     "close": 4380.0,
+     "rsi": 48.24,
+     "signal": 49.91
     }
    ],
    "level_hit": -1
