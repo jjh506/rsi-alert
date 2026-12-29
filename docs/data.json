@@ -1,7 +1,7 @@
 {
  "period": 14,
  "signal": 9,
- "updated_kst": "2026-12-29 08:44",
+ "updated_kst": "2026-12-29 10:03",
  "tickers": [
   {
    "symbol": "TQQQ",
@@ -14,13 +14,19 @@
     25.5
    ],
    "status": "closed",
-   "last_date": "2026-12-28",
-   "price": 54.01,
-   "change_pct": -0.88,
-   "rsi": 53.57,
-   "rsi_prev": 54.41,
-   "signal": 50.01,
+   "last_date": "2026-12-24",
+   "price": 54.49,
+   "change_pct": 1.43,
+   "rsi": 54.41,
+   "rsi_prev": 53.32,
+   "signal": 48.33,
    "history": [
+    {
+     "date": "2026-04-10",
+     "close": 49.17,
+     "rsi": 59.08,
+     "signal": 47.4
+    },
     {
      "date": "2026-04-13",
      "close": 50.66,
@@ -1094,12 +1100,6 @@
      "close": 54.49,
      "rsi": 54.41,
      "signal": 48.33
-    },
-    {
-     "date": "2026-12-28",
-     "close": 54.01,
-     "rsi": 53.57,
-     "signal": 50.01
     }
    ],
    "level_hit": -1
@@ -1115,13 +1115,19 @@
     23.5
    ],
    "status": "closed",
-   "last_date": "2026-12-28",
-   "price": 39.64,
-   "change_pct": 2.24,
-   "rsi": 45.97,
-   "rsi_prev": 45.16,
-   "signal": 45.55,
+   "last_date": "2026-12-24",
+   "price": 38.77,
+   "change_pct": -3.2,
+   "rsi": 45.16,
+   "rsi_prev": 46.11,
+   "signal": 44.67,
    "history": [
+    {
+     "date": "2026-04-10",
+     "close": 76.39,
+     "rsi": 69.14,
+     "signal": 53.17
+    },
     {
      "date": "2026-04-13",
      "close": 80.56,
@@ -2195,12 +2201,6 @@
      "close": 38.77,
      "rsi": 45.16,
      "signal": 44.67
-    },
-    {
-     "date": "2026-12-28",
-     "close": 39.64,
-     "rsi": 45.97,
-     "signal": 45.55
     }
    ],
    "level_hit": -1
@@ -2215,20 +2215,14 @@
     27,
     23
    ],
-   "status": "closed",
-   "last_date": "2026-12-28",
-   "price": 4395.0,
-   "change_pct": 1.15,
-   "rsi": 48.58,
-   "rsi_prev": 47.7,
+   "status": "open",
+   "last_date": "2026-12-29",
+   "price": 4475.0,
+   "change_pct": 1.82,
+   "rsi": 50.05,
+   "rsi_prev": 48.58,
    "signal": 49.86,
    "history": [
-    {
-     "date": "2026-04-06",
-     "close": 13450.0,
-     "rsi": 39.76,
-     "signal": 45.01
-    },
     {
      "date": "2026-04-07",
      "close": 13325.0,
@@ -3301,6 +3295,12 @@
      "date": "2026-12-28",
      "close": 4395.0,
      "rsi": 48.58,
+     "signal": 49.86
+    },
+    {
+     "date": "2026-12-29",
+     "close": 4475.0,
+     "rsi": 50.05,
      "signal": 49.86
     }
    ],
